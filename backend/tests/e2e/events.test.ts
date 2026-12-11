@@ -198,9 +198,9 @@ describe('GET /api/events/search', () => {
 
 describe('PUT /api/events/:id', () => {
   async function createEvent() {
-    const { app, admin } = makeAdminApp();
+    const { app, db, admin } = makeAdminApp();
     const created = await request(app).post('/api/events').set(bearer(admin.token)).send(eventPayload());
-    return { app, admin, id: created.body.id as string };
+    return { app, db, admin, id: created.body.id as string };
   }
 
   it('lets an admin update an event', async () => {
