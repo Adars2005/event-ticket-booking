@@ -2,6 +2,7 @@ import cors from 'cors';
 import express from 'express';
 import type { Database } from './db/database';
 import { errorHandler } from './middleware/error-handler';
+import { authRouter } from './modules/auth/auth.routes';
 
 /** Builds the Express app with an injected database so tests can use their own DB. */
 export function createApp(db: Database) {
@@ -14,8 +15,7 @@ export function createApp(db: Database) {
     res.json({ status: 'ok' });
   });
 
-  // Injected database is used by the feature routers added in later phases.
-  void db;
+  app.use('/api/auth', authRouter(db));
 
   app.use(errorHandler);
   return app;
