@@ -90,8 +90,13 @@ cd backend
 npm install
 cp .env.example .env          # optional; sensible defaults are provided
 npm run db:seed               # creates the admin account
+npm run db:seed:demo          # adds 10 demo events (only when the events table is empty)
 npm run dev                   # http://localhost:4000
 ```
+
+The demo seed adds ten upcoming events across all four categories. One (`DEMO-009`)
+has zero seats so the disabled "Sold out" button can be seen immediately. The seed is
+idempotent — it does nothing if events already exist.
 
 Default seeded admin credentials (override with `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env`):
 

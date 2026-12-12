@@ -6,23 +6,26 @@ import { config } from '../config/env';
 import { createDatabase } from './database';
 
 /** Creates the single admin account used for admin-only endpoints. */
-fs.mkdirSync(path.dirname(config.dbFile), { recursive: true });
-
-const db = createDatabase(config.dbFile);
-const email = (process.env.ADMIN_EMAIL ?? 'admin@events.test').toLowerCase();
-const password = process.env.ADMIN_PASSWORD ?? 'admin12345';
-
-try {
-  const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(email);
+export function seedAdmin(db: ReturnType<typeof createDatabase>, email = process.env.ADMIN_EMAIL ?? 'admin@events.test', password = process.env.ADMIN_PASSWORD ?? 'admin12345'): void {
+  const normalizedEmail = email.toLowerCase();
+  const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(normalizedEmail);
   if (existing) {
-    console.log(`Admin ${email} already exists — nothing to do.`);
-  } else {
-    db.prepare(
-      `INSERT INTO users (id, name, email, password_hash, role, created_at)
-       VALUES (?, ?, ?, ?, 'ADMIN', ?)`,
-    ).run(randomUUID(), 'Administrator', email, bcrypt.hashSync(password, 10), new Date().toISOString());
-    console.log(`Created admin ${email}`);
+    console.log(`Admin ${normalizedEmail} already exists — nothing to do.`);
+    return;
   }
-} finally {
-  db.close();
+  db.prepare(
+    `INSERT INTO users (id, name, email, password_hash, role, created_at)
+     VALUES (?, ?, ?, ?, 'ADMIN', ?)`,
+  ).run(randomUUID(), 'Administrator', normalizedEmail, bcrypt.hashSync(password, 10), new Date().toISOString());
+  console.log(`Created admin ${normalizedEmail}`);
+}
+
+if (require.main === module) {
+  fs.mkdirSync(path.dirname(config.dbFile), { recursive: true });
+  const db = createDatabase(config.dbFile);
+  try {
+    seedAdmin(db);
+  } finally {
+    db.close();
+  }
 }
