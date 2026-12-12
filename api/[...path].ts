@@ -25,6 +25,27 @@ function getApp() {
   return app;
 }
 
+/** Vercel passes the catch-all segments in req.query.path, not req.url. */
+function restoreExpressUrl(req: VercelRequest): void {
+  const segments = req.query?.path;
+  const path = Array.isArray(segments)
+    ? segments.join('/')
+    : typeof segments === 'string'
+      ? segments
+      : '';
+  if (!path) return;
+
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(req.query ?? {})) {
+    if (key === 'path' || value == null) continue;
+    if (Array.isArray(value)) value.forEach((item) => params.append(key, String(item)));
+    else params.set(key, String(value));
+  }
+  const query = params.toString();
+  req.url = `/api/${path}${query ? `?${query}` : ''}`;
+}
+
 export default function handler(req: VercelRequest, res: VercelResponse) {
+  restoreExpressUrl(req);
   return getApp()(req as never, res as never);
 }
