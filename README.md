@@ -77,6 +77,12 @@ bookings. Administrators can create, update and delete events and add seats.
 **Prerequisites:** Node.js 24+ and npm 11+ (Node's `node:sqlite` module requires Node 22.5+;
 Node 24 is recommended).
 
+> **Windows PowerShell note:** if `npm` fails with "npm.ps1 cannot be loaded because running
+> scripts is disabled", use the `.cmd` shim instead:
+> `& "C:\Program Files\nodejs\npm.cmd" <command>`. Alternatively, enable local scripts once
+> with `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`. Also remember
+> to `cd ..` from `backend/` before entering `frontend/`.
+
 ### 1. Backend
 
 ```bash
