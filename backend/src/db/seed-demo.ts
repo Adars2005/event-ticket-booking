@@ -30,7 +30,7 @@ export const demoEvents: DemoEvent[] = [
 
 /** Inserts the demo events only when the events table is empty. */
 export function seedDemo(db: ReturnType<typeof createDatabase>, events: DemoEvent[] = demoEvents): number {
-  const count = (db.prepare('SELECT COUNT(*) AS count FROM events').get() as { count: number }).count;
+  const count = (db.prepare('SELECT COUNT(*) AS count FROM events').get() as unknown as { count: number }).count;
   if (count > 0) return 0;
 
   const now = new Date().toISOString();

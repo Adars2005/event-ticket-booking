@@ -28,7 +28,7 @@ export class UsersRepository {
   constructor(private readonly db: Database) {}
 
   findByEmail(email: string): UserRow | undefined {
-    return this.db.prepare('SELECT * FROM users WHERE email = ?').get(email) as UserRow | undefined;
+    return this.db.prepare('SELECT * FROM users WHERE email = ?').get(email) as unknown as UserRow | undefined;
   }
 
   create(input: { name: string; email: string; passwordHash: string; role: Role }): UserRow {

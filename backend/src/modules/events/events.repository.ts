@@ -65,11 +65,11 @@ export class EventsRepository {
   }
 
   findById(id: string): EventRow | undefined {
-    return this.db.prepare('SELECT * FROM events WHERE id = ?').get(id) as EventRow | undefined;
+    return this.db.prepare('SELECT * FROM events WHERE id = ?').get(id) as unknown as EventRow | undefined;
   }
 
   findByCode(code: string): EventRow | undefined {
-    return this.db.prepare('SELECT * FROM events WHERE code = ?').get(code) as EventRow | undefined;
+    return this.db.prepare('SELECT * FROM events WHERE code = ?').get(code) as unknown as EventRow | undefined;
   }
 
   /** All filters are optional; past events are always excluded. */

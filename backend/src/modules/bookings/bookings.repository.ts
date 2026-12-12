@@ -81,7 +81,7 @@ export class BookingsRepository {
   }
 
   findById(id: string): BookingRow | undefined {
-    return this.db.prepare('SELECT * FROM bookings WHERE id = ?').get(id) as BookingRow | undefined;
+    return this.db.prepare('SELECT * FROM bookings WHERE id = ?').get(id) as unknown as BookingRow | undefined;
   }
 
   findByUser(userId: string): BookingRow[] {
