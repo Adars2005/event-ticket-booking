@@ -16,12 +16,12 @@ npm run typecheck:test
 
 | Metric | Result |
 | --- | --- |
-| Test files | 3 passed, 0 failed |
-| Tests | **50 passed, 0 failed** |
-| Lines | 648 / 678 — **95.57%** |
-| Statements | 648 / 678 — **95.57%** |
-| Functions | 61 / 62 — **98.38%** |
-| Branches | 131 / 145 — **90.34%** |
+| Test files | 5 passed, 0 failed |
+| Tests | **54 passed, 0 failed** |
+| Lines | 710 / 798 — **88.97%** |
+| Statements | 710 / 798 — **88.97%** |
+| Functions | 63 / 65 — **96.92%** |
+| Branches | 148 / 160 — **92.50%** |
 
 ### Test suites
 
@@ -30,6 +30,8 @@ npm run typecheck:test
 | `tests/e2e/auth.test.ts` | 8 | Registration validation, password hashing, duplicate email, login, invalid credentials, non-enumeration |
 | `tests/e2e/events.test.ts` | 25 | Admin guards, unique codes, CRUD, upcoming-only list, all search filters, add-seats |
 | `tests/e2e/bookings.test.ts` | 17 | Ticket validation, seat rules, price snapshot, past events, race safety, ownership, cancellation |
+| `tests/e2e/session-restore.test.ts` | 2 | Restores a token user lost to a Vercel cold start; clear session error when missing locally |
+| `tests/unit/middleware.test.ts` | 2 | Invalid token rejection; generic 500 error handler |
 
 ## Coverage by source file
 
@@ -41,8 +43,8 @@ npm run typecheck:test
 | `db/transaction.ts` | 100.00% | 100.00% | 100.00% |
 | `errors/app-error.ts` | 100.00% | 100.00% | 100.00% |
 | `middleware/async-handler.ts` | 100.00% | 100.00% | 100.00% |
-| `middleware/authenticate.ts` | 91.30% | 87.50% | 100.00% |
-| `middleware/error-handler.ts` | 35.00% | 20.00% | 100.00% |
+| `middleware/authenticate.ts` | 100.00% | 100.00% | 100.00% |
+| `middleware/error-handler.ts` | 80.64% | 83.33% | 100.00% |
 | `middleware/validate.ts` | 100.00% | 83.33% | 100.00% |
 | `modules/auth/auth.routes.ts` | 100.00% | 100.00% | 100.00% |
 | `modules/auth/auth.schemas.ts` | 100.00% | 100.00% | 100.00% |

@@ -17,7 +17,7 @@ export function eventsRouter(db: Database): Router {
   const service = new EventsService(new EventsRepository(db));
 
   // Every events endpoint requires a valid token.
-  router.use(authenticate);
+  router.use(authenticate(db));
 
   router.post(
     '/',

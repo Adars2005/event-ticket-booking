@@ -130,7 +130,7 @@ cd frontend && npm run build && npm run preview
 
 ```bash
 cd backend
-npm test                # 50 tests across auth, events and bookings
+npm test                # 54 tests across auth, events, bookings and middleware
 npm run test:coverage   # V8 coverage report in backend/coverage/
 npm run typecheck:test  # type-check source + tests
 ```
@@ -228,8 +228,8 @@ compliance.
 
 ## Test report
 
-See [`docs/test-report.md`](docs/test-report.md) for the full report. Summary: **50 tests
-passed, 0 failed**; line coverage **95.57%**, functions **98.38%**, branches **90.34%**.
+See [`docs/test-report.md`](docs/test-report.md) for the full report. Summary: **54 tests
+passed, 0 failed**; line coverage **88.97%**, functions **96.92%**, branches **92.5%**.
 
 ## Deployment
 

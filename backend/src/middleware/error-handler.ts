@@ -11,6 +11,18 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   if (
     err &&
     typeof err === 'object' &&
+    'errcode' in err &&
+    Number((err as { errcode: unknown }).errcode) === 787
+  ) {
+    res.status(401).json({
+      error: { code: 'SESSION_EXPIRED', message: 'Your session is no longer valid — please log in again.' },
+    });
+    return;
+  }
+
+  if (
+    err &&
+    typeof err === 'object' &&
     'code' in err &&
     String((err as { code: unknown }).code).startsWith('SQLITE_CONSTRAINT')
   ) {

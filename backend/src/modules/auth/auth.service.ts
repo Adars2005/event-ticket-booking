@@ -51,7 +51,7 @@ export class AuthService {
 
   private signToken(row: UserRow): string {
     return jwt.sign(
-      { sub: row.id, email: row.email, role: row.role },
+      { sub: row.id, name: row.name, email: row.email, role: row.role },
       config.jwtSecret,
       { expiresIn: '7d' },
     );

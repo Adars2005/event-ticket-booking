@@ -11,7 +11,7 @@ export function eventBookingsRouter(db: Database): Router {
   const router = Router();
   const service = new BookingsService(db);
 
-  router.use(authenticate);
+  router.use(authenticate(db));
 
   router.post(
     '/:id/book',
@@ -29,7 +29,7 @@ export function bookingsRouter(db: Database): Router {
   const router = Router();
   const service = new BookingsService(db);
 
-  router.use(authenticate);
+  router.use(authenticate(db));
 
   router.get(
     '/me',
