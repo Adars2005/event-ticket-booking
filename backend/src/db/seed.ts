@@ -20,7 +20,7 @@ export function seedAdmin(db: ReturnType<typeof createDatabase>, email = process
   console.log(`Created admin ${normalizedEmail}`);
 }
 
-if (require.main === module) {
+if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.main === module) {
   fs.mkdirSync(path.dirname(config.dbFile), { recursive: true });
   const db = createDatabase(config.dbFile);
   try {

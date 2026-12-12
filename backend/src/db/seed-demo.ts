@@ -58,7 +58,7 @@ export function seedDemo(db: ReturnType<typeof createDatabase>, events: DemoEven
   return events.length;
 }
 
-if (require.main === module) {
+if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.main === module) {
   fs.mkdirSync(path.dirname(config.dbFile), { recursive: true });
   const db = createDatabase(config.dbFile);
   try {

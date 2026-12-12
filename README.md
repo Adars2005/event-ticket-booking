@@ -231,6 +231,18 @@ compliance.
 See [`docs/test-report.md`](docs/test-report.md) for the full report. Summary: **50 tests
 passed, 0 failed**; line coverage **95.57%**, functions **98.38%**, branches **90.34%**.
 
+## Deployment
+
+The app is deployed on Vercel at **[https://event-ticket-booking.vercel.app](https://event-ticket-booking.vercel.app)**.
+
+The Vercel project builds the React SPA from `frontend/` and routes `/api/*` to the serverless
+Express handler in `api/[...path].ts`. Because Vercel functions have an ephemeral filesystem,
+the SQLite database lives in `/tmp` and is re-seeded with the admin account and the ten demo
+events on a cold start. This keeps the live demo populated; for durable data, point
+`createDatabase` at a hosted database.
+
+The deployment is connected to this GitHub repository, so every push to `main` triggers a new build.
+
 ## Submission
 
 This repository is submitted as a public GitHub repository. The first commit was created
