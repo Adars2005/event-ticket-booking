@@ -1,4 +1,3 @@
-import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { config } from '../config/env';
@@ -28,8 +27,33 @@ export const demoEvents: DemoEvent[] = [
   { code: 'DEMO-010', name: 'Design Systems Workshop', venue: 'Creative Loft', category: 'conference', daysFromNow: 45, priceCents: 12000, seatsAvailable: 35 },
 ];
 
+/**
+ * Older demo rows used random ids. Normalize them to their (unique) codes so
+ * an open page keeps working even after the database is re-seeded.
+ */
+function normalizeDemoEventIds(db: ReturnType<typeof createDatabase>): number {
+  const rows = db.prepare("SELECT id, code FROM events WHERE code LIKE 'DEMO-%'").all() as unknown as Array<{ id: string; code: string }>;
+  const changed = rows.filter((row) => row.id !== row.code);
+  if (changed.length === 0) return 0;
+
+  db.exec('PRAGMA foreign_keys = OFF');
+  try {
+    const updateBooking = db.prepare('UPDATE bookings SET event_id = ? WHERE event_id = ?');
+    const updateEvent = db.prepare('UPDATE events SET id = ? WHERE id = ?');
+    for (const row of changed) {
+      updateBooking.run(row.code, row.id);
+      updateEvent.run(row.code, row.id);
+    }
+  } finally {
+    db.exec('PRAGMA foreign_keys = ON');
+  }
+  return changed.length;
+}
+
 /** Inserts the demo events only when the events table is empty. */
 export function seedDemo(db: ReturnType<typeof createDatabase>, events: DemoEvent[] = demoEvents): number {
+  normalizeDemoEventIds(db);
+
   const count = (db.prepare('SELECT COUNT(*) AS count FROM events').get() as unknown as { count: number }).count;
   if (count > 0) return 0;
 
@@ -42,8 +66,10 @@ export function seedDemo(db: ReturnType<typeof createDatabase>, events: DemoEven
 
   for (const event of events) {
     const startsAt = new Date(Date.now() + event.daysFromNow * 24 * 60 * 60 * 1000).toISOString();
+    // Deterministic id: a re-seeded database keeps the same event ids, so
+    // already-open pages can still book after a Vercel cold start.
     insert.run(
-      randomUUID(),
+      event.code,
       event.code,
       event.name,
       event.venue,
