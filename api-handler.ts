@@ -26,6 +26,7 @@ function getApp() {
  */
 export function makeHandler(route: (req: VercelRequest) => string) {
   return (req: VercelRequest, res: VercelResponse) => {
+    console.log('[vercel-debug]', req.url, JSON.stringify(req.query));
     const params = new URLSearchParams();
     for (const [key, value] of Object.entries(req.query ?? {})) {
       if (key === 'id' || value == null) continue;
