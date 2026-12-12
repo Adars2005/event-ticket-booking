@@ -233,7 +233,7 @@ passed, 0 failed**; line coverage **95.57%**, functions **98.38%**, branches **9
 
 ## Deployment
 
-The app is deployed on Vercel at **[https://event-ticket-booking.vercel.app](https://event-ticket-booking.vercel.app)**.
+The app is deployed on Vercel at **[https://event-ticket-booking-umber.vercel.app](https://event-ticket-booking-umber.vercel.app)**.
 
 The Vercel project builds the React SPA from `frontend/` and routes `/api/*` to the serverless
 Express handler in `api/[...path].ts`. Because Vercel functions have an ephemeral filesystem,

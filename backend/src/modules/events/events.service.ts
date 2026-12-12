@@ -9,7 +9,15 @@ export class EventsService {
   create(input: CreateEventInput): EventDto {
     this.assertCodeFree(input.code);
     try {
-      return toEventDto(this.events.create(input));
+      return toEventDto(this.events.create({
+        code: input.code,
+        name: input.name,
+        venue: input.venue,
+        category: input.category,
+        startsAt: input.startsAt,
+        priceCents: input.priceCents,
+        seatsAvailable: input.seatsAvailable,
+      }));
     } catch (error) {
       if (String((error as { code?: string }).code ?? '').startsWith('SQLITE_CONSTRAINT')) {
         throw conflict('CODE_TAKEN', `Event code "${input.code}" is already in use.`);

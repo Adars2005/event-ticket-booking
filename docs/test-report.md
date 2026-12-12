@@ -88,3 +88,16 @@ Against the running API and SPA:
 
 The SPA was driven in headless Chrome through registration, booking, My Bookings and the
 admin screen; screenshots are in `screenshots/`.
+
+## Live deployment verification (Vercel)
+
+Against `https://event-ticket-booking-umber.vercel.app`:
+
+1. Admin login → `200`, role `ADMIN`
+2. `GET /api/events` → `200`, ten demo events
+3. Search `?category=concert` → `200`, three matching events
+4. User registration → `201`
+5. Book 2 tickets at 2500 cents → `201`, total `5000`
+6. `GET /api/bookings/me` → `200`, one booking
+7. Cancel → `200`, status `CANCELLED`
+8. Event seats after cancellation → restored to the original value
