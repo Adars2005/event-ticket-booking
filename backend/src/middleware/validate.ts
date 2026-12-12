@@ -6,6 +6,7 @@ import { badRequest } from '../errors/app-error';
 export function validate<T extends ZodSchema>(
   schema: T,
   source: 'body' | 'query' | 'params' = 'body',
+  code = 'VALIDATION_ERROR',
 ): RequestHandler {
   return (req, _res, next) => {
     const result = schema.safeParse(req[source]);
@@ -13,7 +14,7 @@ export function validate<T extends ZodSchema>(
       const details = result.error.issues
         .map((issue) => `${issue.path.join('.') || 'body'}: ${issue.message}`)
         .join('; ');
-      next(badRequest('VALIDATION_ERROR', `Invalid request — ${details}`));
+      next(badRequest(code, `Invalid request — ${details}`));
       return;
     }
     (req as unknown as Record<string, unknown>)[source] = result.data;

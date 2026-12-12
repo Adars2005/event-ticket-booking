@@ -179,4 +179,23 @@ export class EventsRepository {
       .run(seats, new Date().toISOString(), id);
     return this.findById(id);
   }
+
+  /** Conditional update: fails if another booking already took the seats. */
+  decrementSeats(id: string, tickets: number): void {
+    const result = this.db
+      .prepare(
+        `UPDATE events SET seats_available = seats_available - ?, updated_at = ?
+         WHERE id = ? AND seats_available >= ?`,
+      )
+      .run(tickets, new Date().toISOString(), id, tickets);
+    if (Number(result.changes) === 0) {
+      throw new Error('Seat decrement failed — insufficient seats or missing event.');
+    }
+  }
+
+  returnSeats(id: string, tickets: number): void {
+    this.db
+      .prepare('UPDATE events SET seats_available = seats_available + ?, updated_at = ? WHERE id = ?')
+      .run(tickets, new Date().toISOString(), id);
+  }
 }
